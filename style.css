@@ -181,7 +181,6 @@ button svg {
   padding-top: 1em;
   padding-bottom: 2em;
   box-sizing: border-box;
-  flex-shrink: 0;
 }
 
 #footer p {

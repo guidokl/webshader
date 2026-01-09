@@ -27,8 +27,6 @@ function resizeCanvasToContainer() {
   const container = document.getElementById('shaderSketch');
   const header = document.getElementById('header');
   const nav = document.getElementById('nav');
-  const tech = document.getElementById('tech');
-  const footer = document.getElementById('footer');
   
   const computedStyle = getComputedStyle(container);
   const paddingX = parseFloat(computedStyle.paddingLeft) + parseFloat(computedStyle.paddingRight);
@@ -45,17 +43,15 @@ function resizeCanvasToContainer() {
     borderY = bt + bb;
   }
   
-  // Calculate total height of all other elements
+  // Calculate total height of header and nav only (footer and tech can scroll)
   const headerHeight = header ? header.offsetHeight : 0;
   const navHeight = nav ? nav.offsetHeight : 0;
-  const techHeight = tech ? tech.offsetHeight : 0;
-  const footerHeight = footer ? footer.offsetHeight : 0;
   
   // Get margins
   const containerMargin = parseFloat(getComputedStyle(container).marginBottom) || 0;
   
-  // Calculate available viewport height (subtract all elements + padding/margins)
-  const reservedHeight = headerHeight + navHeight + techHeight + footerHeight + paddingTop + paddingBottom + containerMargin + 20; // 20px buffer
+  // Calculate available viewport height (only subtract header, nav + padding/margins)
+  const reservedHeight = headerHeight + navHeight + paddingTop + paddingBottom + containerMargin + 20; // 20px buffer
   const availableHeight = window.innerHeight - reservedHeight;
   
   const cw = container.clientWidth - paddingX;
