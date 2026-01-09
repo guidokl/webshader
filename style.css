@@ -89,6 +89,17 @@ canvas {
   box-shadow: 0 4px 16px rgba(255, 255, 255, 0.1);
 }
 
+#nav button:focus {
+  outline: none;
+}
+
+#nav button:focus:not(:hover) {
+  background: #0c0d0f;
+  border-color: rgba(255, 255, 255, 0.205);
+  transform: none;
+  box-shadow: none;
+}
+
 #nav button:active {
   background: rgba(255, 255, 255, 0.12);
   transform: translateY(0);
@@ -117,7 +128,7 @@ canvas {
   max-width: 1200px;
   margin: auto auto 1em auto;
   padding-top: 1em;
-  padding-bottom: 4em;
+  padding-bottom: 3em;
   box-sizing: border-box;
   flex-shrink: 0;
 }

@@ -10,16 +10,18 @@ const shaders = [
 let currentShaderIndex = 0;
 
 function initNavigation(loadShaderCallback) {
-  document.getElementById('prevBtn').addEventListener('click', () => {
+  document.getElementById('prevBtn').addEventListener('click', (e) => {
     currentShaderIndex = (currentShaderIndex - 1 + shaders.length) % shaders.length;
     console.log('Prev clicked - now at index:', currentShaderIndex, 'shader:', getCurrentShaderName());
     loadShaderCallback();
+    e.target.blur();
   });
   
-  document.getElementById('nextBtn').addEventListener('click', () => {
+  document.getElementById('nextBtn').addEventListener('click', (e) => {
     currentShaderIndex = (currentShaderIndex + 1) % shaders.length;
     console.log('Next clicked - now at index:', currentShaderIndex, 'shader:', getCurrentShaderName());
     loadShaderCallback();
+    e.target.blur();
   });
   
   updateTitle();
