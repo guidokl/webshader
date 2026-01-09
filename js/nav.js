@@ -1,42 +1,57 @@
-// Shader navigation
-// Add per-shader aspect ratios via `aspect` (width/height).
-// Example: 2/1 for wide, 1/2 for tall. Defaults to 1/1 if omitted.
+// Shader navigation - Page-based approach
+// Each shader lives on its own HTML page
 const shaders = [
-  { file: 's1', title: 'QuadC', aspect: 1 / 1 },
-  { file: 's2', title: 'Sourid', aspect: 1 / 1.3 },
-  { file: 's3', title: 'Beta', aspect: 1.2 / 1 }
+  { file: 's1', title: 'QuadC', aspect: 1 / 1, page: 'scenes/s1/s1.html' },
+  { file: 's2', title: 'Sourid', aspect: 1 / 1.3, page: 'scenes/s2/s2.html' },
+  { file: 's3', title: 'Beta', aspect: 1.2 / 1, page: 'scenes/s3/s3.html' },
+  { file: 's4', title: 'Wawawiwa', aspect: 1.2 / 1, page: 'scenes/s4/s4.html' }
 ];
 
 let currentShaderIndex = 0;
 
-function initNavigation(loadShaderCallback) {
-  document.getElementById('prevBtn').addEventListener('click', (e) => {
-    currentShaderIndex = (currentShaderIndex - 1 + shaders.length) % shaders.length;
-    console.log('Prev clicked - now at index:', currentShaderIndex, 'shader:', getCurrentShaderName());
-    loadShaderCallback();
-    e.target.blur();
-  });
-  
-  document.getElementById('nextBtn').addEventListener('click', (e) => {
-    currentShaderIndex = (currentShaderIndex + 1) % shaders.length;
-    console.log('Next clicked - now at index:', currentShaderIndex, 'shader:', getCurrentShaderName());
-    loadShaderCallback();
-    e.target.blur();
-  });
-  
+// Detect which page we're on and set current shader
+function detectCurrentShader() {
+  const currentPath = window.location.pathname;
+  const index = shaders.findIndex(s => currentPath.includes(s.file + '.html'));
+  if (index !== -1) {
+    currentShaderIndex = index;
+  }
+}
+
+function initNavigation() {
+  detectCurrentShader();
   updateTitle();
+  
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  
+  // Calculate prev and next indices with wrapping
+  const prevIndex = (currentShaderIndex - 1 + shaders.length) % shaders.length;
+  const nextIndex = (currentShaderIndex + 1) % shaders.length;
+  
+  // Make buttons navigate to pages (use relative path from root)
+  prevBtn.onclick = () => {
+    window.location.href = '../../' + shaders[prevIndex].page;
+  };
+  
+  nextBtn.onclick = () => {
+    window.location.href = '../../' + shaders[nextIndex].page;
+  };
 }
 
 function getCurrentShaderName() {
   return shaders[currentShaderIndex].file;
 }
 
-function getAllShaders() {
-  return shaders;
+function getCurrentShaderInfo() {
+  return shaders[currentShaderIndex];
 }
 
 function updateTitle() {
-  document.getElementById('shaderTitle').textContent = shaders[currentShaderIndex].title;
+  const titleEl = document.getElementById('shaderTitle');
+  if (titleEl) {
+    titleEl.textContent = shaders[currentShaderIndex].title;
+  }
 }
 
 // Provide current shader aspect ratio; fallback to square if undefined.

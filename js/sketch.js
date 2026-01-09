@@ -1,36 +1,31 @@
-let shaderCache = {};
+// DEPRECATED: This file is no longer used.
+// The project has been refactored to use a multi-page architecture.
+// Each shader now lives on its own page with a dedicated sketch file:
+// - scenes/s1/sketch_s1.js
+// - scenes/s2/sketch_s2.js
+// - scenes/s3/sketch_s3.js
+//
+// This file is kept for reference only and can be safely deleted.
+
 let myShader;
 let offsetX = 0;
 let offsetY = 0;
-// Per-shader aspect is provided by nav.js via getCurrentShaderAspect()
 
 function preload() {
-  // Preload all shaders
-  const allShaders = getAllShaders();
-  allShaders.forEach(s => {
-    shaderCache[s.file] = loadShader('shader/' + s.file + '.vert', 'shader/' + s.file + '.frag');
-    console.log('Preloaded shader:', s.file);
-  });
+  // Load only the current shader (no preloading of all shaders)
+  const shaderName = getCurrentShaderName();
+  myShader = loadShader('shader/' + shaderName + '.vert', 'shader/' + shaderName + '.frag');
+  console.log('Loading shader:', shaderName);
 }
 
 function setup() {
   const c = createCanvas(1, 1, WEBGL).parent('shaderSketch');
   pixelDensity(1);
-  myShader = shaderCache[getCurrentShaderName()];
   noStroke();
   resizeCanvasToContainer();
   
-  // Initialize navigation
-  initNavigation(switchShader);
-}
-
-function switchShader() {
-  const shaderName = getCurrentShaderName();
-  myShader = shaderCache[shaderName];
-  console.log('Switched to shader:', shaderName);
-  updateTitle();
-  // Recompute canvas size using the new shader's aspect
-  resizeCanvasToContainer();
+  // Initialize navigation (no callback needed - it handles page navigation now)
+  initNavigation();
 }
 
 function windowResized() {
