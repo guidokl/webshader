@@ -7,6 +7,11 @@
     // Create background canvas
     bgCanvas = document.createElement('canvas');
     bgCanvas.id = 'bgCanvas';
+    
+    // Detect if mobile and adjust brightness accordingly
+    const isMobile = window.innerWidth <= 768;
+    const brightness = isMobile ? '0.5' : '0.3';
+    
     bgCanvas.style.cssText = `
       position: fixed;
       top: 0;
@@ -14,7 +19,7 @@
       width: 100vw;
       height: 100vh;
       z-index: -1;
-      filter: blur(20px) brightness(0.3);
+      filter: blur(20px) brightness(${brightness});
       opacity: 0.6;
       object-fit: cover;
     `;
