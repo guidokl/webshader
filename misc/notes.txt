@@ -1,0 +1,83 @@
+/* GLSL TECHNICAL REFERENCE (EXTENDED ARCHIVE)
+   ------------------------------------------
+   - Target: Fragment Shaders
+   - Values: Normalized Floats [0.0, 1.0]
+*/
+
+
+// --- 1. CORE DATA TYPES & SWIZZLING
+// Normalized Values
+White: (255, 255, 255)
+↓
+White: (1.0, 1.0, 1.0)
+
+// Access components via .xyzw (pos), .rgba (color), or .stpq (texture).
+vec4 v = vec4(0.1, 0.2, 0.3, 0.4);
+float x = v.x; // v.x == v.r == v.s
+float y = v.y; // v.y == v.g == v.t
+float z = v.z; // v.z == v.b == v.p
+float w = v.w; // v.w == v.a == v.q
+
+// Swizzling: Reorder or extract components into new vectors.
+vec2 pos2D  = v.xy;        // Extract first two
+vec4 reorder = v.bgra;      // Reverse color channels
+vec4 expand  = pos2D.xyxx;  // Create vec4 from vec2
+
+// Swizzling: Examples
+
+vec4 v = vec4(0.1, 0.2, 0.3, 0.4);
+vec2 pos = v.xy;
+
+vec3 position = vec3(...);
+vec2 pos2D = position.xy;
+
+vec4 color = vec4(...);
+color = color.bgra;
+
+vec2 position = vec2(...);
+vec4 newVec = position.xyxx;
+
+
+// --- 2. VARIABLE QUALIFIERS
+// +----------+------------+------------+--------------+
+// |          | Attribute  |  Uniform   |   Varying    |
+// +----------+------------+------------+--------------+
+// | Vertex   | Read Only  | Read only  | Read/Write   |
+// | Fragment |    N/A     | Read only  | Read Only    |
+// | Set From |    CPU     |    CPU     |    Vertex    |
+// | Changes  | Per Vertex |  Constant  | Per Fragment |
+// +----------+------------+------------+--------------+
+
+
+// --- 3. MATHEMATICAL MODULATORS
+// mix(a, b, t): Linear interpolation (gradients).
+vec4 grad = mix(vec4(0.0), vec4(1.0), pos.x);
+
+// fract(x): Returns fractional part. Creates tiling/repetition.
+vec2 grid = fract(pos * 10.0); 
+
+// sin(x): Oscillator [-1.0, 1.0]. 
+// Normalize to [0.0, 1.0]: (sin(x) + 1.0) / 2.0
+float wave = (sin(pos.x * 16.0 + millis * 0.005) + 1.0) / 2.0;
+
+// length(vec): Euclidean distance. Used for radial/circular logic.
+float dist = length(pos - 0.5); // Distance from center
+
+
+// --- 4. SHAPE & LOGIC FUNCTIONS
+// step(edge, x): Returns 0.0 if x < edge, else 1.0. (Hard edge)
+float circle = 1.0 - step(0.5, dist); 
+
+// smoothstep(edge0, edge1, x): Hermite interpolation (Soft edge/AA)
+float softCircle = 1.0 - smoothstep(0.48, 0.5, dist);
+
+// clamp(x, min, max): Constraints value to range. Prevents over-exposure.
+float brightness = clamp(wave, 0.0, 1.0);
+
+
+// --- 5. VECTOR OPERATIONS
+// dot(a, b): Returns scalar product. Used for lighting/projection.
+float luminance = dot(col.rgb, vec3(0.2126, 0.7152, 0.0722));
+
+// normalize(v): Returns vector with length 1.0. Used for directions.
+vec2 dir = normalize(pos - 0.5);
